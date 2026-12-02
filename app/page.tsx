@@ -1,69 +1,99 @@
-import Image from "next/image";
+import Link from "next/link";
+
+const contacts = [
+  { name: "Olivia Rhye", email: "olivia@example.com", company: "Layers", initials: "OR", color: "bg-violet-100 text-violet-700" },
+  { name: "Phoenix Baker", email: "phoenix@example.com", company: "Catalog", initials: "PB", color: "bg-sky-100 text-sky-700" },
+  { name: "Lana Steiner", email: "lana@example.com", company: "Circooles", initials: "LS", color: "bg-amber-100 text-amber-700" },
+];
+
+const stats = [
+  { label: "Total contacts", value: "128", detail: "Your address book" },
+  { label: "Companies", value: "24", detail: "Across your network" },
+  { label: "Recently added", value: "8", detail: "This month" },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-[calc(100vh-4rem)] bg-slate-50">
+      <section className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-20">
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_0.9fr]">
+          <div>
+            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.16em] text-blue-600">
+              Your people, organized
+            </p>
+            <h1 className="max-w-xl text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+              Make every connection count.
+            </h1>
+            <p className="mt-5 max-w-lg text-lg leading-8 text-slate-600">
+              Keep your contacts in one simple place. Find the people you need,
+              update their details, and stay on top of your network.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/contact"
+                className="rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+              >
+                View contacts
+              </Link>
+              <Link
+                href="/contact/new"
+                className="rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
+              >
+                Add a contact
+              </Link>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-200/60 sm:p-7">
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="font-semibold text-slate-900">Your overview</h2>
+                <p className="mt-1 text-sm text-slate-500">A quick look at your network</p>
+              </div>
+              <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
+                All contacts
+              </span>
+            </div>
+
+            <div className="mt-6 grid grid-cols-3 gap-3">
+              {stats.map((stat) => (
+                <div key={stat.label} className="rounded-xl bg-slate-50 p-3 sm:p-4">
+                  <p className="text-xl font-bold text-slate-900 sm:text-2xl">{stat.value}</p>
+                  <p className="mt-1 text-xs font-medium text-slate-700">{stat.label}</p>
+                  <p className="mt-1 hidden text-xs text-slate-500 sm:block">{stat.detail}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-7">
+              <div className="mb-3 flex items-center justify-between">
+                <h3 className="text-sm font-semibold text-slate-900">Recent contacts</h3>
+                <Link href="/contact" className="text-sm font-medium text-blue-600 hover:text-blue-700">
+                  See all
+                </Link>
+              </div>
+              <ul className="divide-y divide-slate-100">
+                {contacts.map((contact) => (
+                  <li key={contact.email} className="flex items-center gap-3 py-3">
+                    <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${contact.color}`}>
+                      {contact.initials}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-medium text-slate-900">{contact.name}</p>
+                      <p className="truncate text-xs text-slate-500">{contact.email}</p>
+                    </div>
+                    <span className="hidden text-sm text-slate-500 sm:block">{contact.company}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="mt-16 border-t border-slate-200 pt-6 text-center text-sm text-slate-500">
+          A simple home for all your important connections.
         </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }
