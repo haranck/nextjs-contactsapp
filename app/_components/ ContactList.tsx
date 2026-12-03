@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ContactType } from "../_types/contact";
 import { FiEdit } from "react-icons/fi";
 import DeleteButton from "./DeleteButton";
+import { deleteContactAction } from "../actions/contact";
 
 const ContactList = ({ contacts }: { contacts: ContactType[] }) => {
   return (
@@ -22,11 +23,11 @@ const ContactList = ({ contacts }: { contacts: ContactType[] }) => {
           </p>
 
           <div className="flex space-x-2">
-            <Link href={`/contacts/edit/${contact.id}`} className="flex items-center space-x-1 text-blue-500 hover:text-blue-700">
+            <Link href={`/contact/edit/${contact.id}`} className="flex items-center space-x-1 text-blue-500 hover:text-blue-700">
               <FiEdit className="text-blue-500 hover:text-blue-700" /> 
               Edit
             </Link>
-            <DeleteButton contact={contact} />
+            <DeleteButton action={deleteContactAction} contact={contact} />
           </div>
         </div>
       ))}
